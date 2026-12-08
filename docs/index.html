@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>彪铭木业 · 小程序功能与界面确认稿</title>
+<style>
+:root{
+  --paper:#FFFFFF;
+  --paper-2:#F6F7F5;
+  --ink:#111111;
+  --ink-2:#4A4F4B;
+  --ink-3:#8A8F8B;
+  --green:#1F4D3A;
+  --green-2:#2E6B52;
+  --green-tint:#EDF2EF;
+  --line:#D8DDD9;
+  --line-2:#ECEEEB;
+  --clay:#A8452C;
+  --clay-tint:#F8EEEA;
+  --font-display:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  --font-body:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --font-num:"Bahnschrift","DIN Alternate","Consolas",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:15px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--green);color:#fff}
+
+/* ── 版式骨架 ───────────────────────────── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.rule{height:1px;background:var(--line);border:0}
+
+/* ── 封面 ───────────────────────────────── */
+.masthead{padding:88px 0 56px;position:relative}
+.masthead::before,.masthead::after{
+  content:"";position:absolute;left:40px;right:40px;height:1px;background:var(--ink);
+}
+.masthead::before{top:56px}
+.masthead::after{bottom:0;background:var(--line)}
+.mark{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+.mark-glyph{width:34px;height:34px;background:var(--green);position:relative;flex:none}
+.mark-glyph::after{content:"";position:absolute;inset:9px;border:1px solid #fff}
+.mark-name{font-family:var(--font-display);font-size:17px;letter-spacing:.32em}
+.mark-sub{font-size:12px;color:var(--ink-3);letter-spacing:.2em}
+h1{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(34px,5.2vw,60px);line-height:1.22;letter-spacing:.02em;
+  max-width:16em;
+}
+h1 em{font-style:normal;color:var(--green)}
+.mast-meta{display:flex;flex-wrap:wrap;gap:0 48px;margin-top:40px;font-size:13px;color:var(--ink-2)}
+.mast-meta div{padding:12px 0;border-top:1px solid var(--line);min-width:150px;flex:1}
+.mast-meta b{display:block;font-family:var(--font-num);font-size:20px;font-weight:400;color:var(--ink);letter-spacing:.04em}
+
+/* ── 目录 ───────────────────────────────── */
+.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc-in{display:flex;gap:28px;overflow-x:auto;padding:13px 0;font-size:13px;white-space:nowrap}
+.toc a{color:var(--ink-3);text-decoration:none;letter-spacing:.06em;transition:color .15s}
+.toc a:hover{color:var(--green)}
+.toc a i{font-family:var(--font-num);font-style:normal;margin-right:6px;color:var(--line)}
+
+/* ── 章节 ───────────────────────────────── */
+section{padding:88px 0 0}
+.sec-head{display:grid;grid-template-columns:96px 1fr;gap:0 28px;align-items:start;margin-bottom:44px}
+.sec-no{font-family:var(--font-num);font-size:52px;line-height:1;color:var(--line);letter-spacing:.02em}
+.sec-title{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:.04em}
+.sec-lead{margin-top:12px;color:var(--ink-2);max-width:44em}
+h3{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:.06em;margin:44px 0 16px;padding-left:12px;border-left:2px solid var(--green)}
+p{max-width:46em}
+.note{font-size:13px;color:var(--ink-3);margin-top:10px}
+
+/* ── 表格 ───────────────────────────────── */
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
+thead th{
+  font-size:12px;font-weight:400;letter-spacing:.16em;color:var(--ink-3);
+  border-bottom:1px solid var(--ink);padding-bottom:9px;white-space:nowrap;
+}
+tbody tr:hover{background:var(--paper-2)}
+td.y{color:var(--green);font-family:var(--font-num);letter-spacing:.06em}
+td.n{color:var(--ink-3)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;padding:1px 7px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.tag.mvp{border-color:var(--green);color:var(--green)}
+.tag.later{border-color:var(--line);color:var(--ink-3)}
+.tag.ask{border-color:var(--clay);color:var(--clay)}
+
+/* ── 业务链路 ───────────────────────────── */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;border:1px solid var(--ink)}
+.flow-step{padding:26px 22px;border-right:1px solid var(--ink);position:relative}
+.flow-step:last-child{border-right:0}
+.flow-step .n{font-family:var(--font-num);font-size:12px;color:var(--ink-3);letter-spacing:.18em}
+.flow-step h4{font-family:var(--font-display);font-size:19px;font-weight:600;margin:10px 0 8px;letter-spacing:.04em}
+.flow-step p{font-size:13px;color:var(--ink-2);line-height:1.7}
+.flow-step::after{
+  content:"";position:absolute;right:-5px;top:50%;width:9px;height:9px;
+  background:var(--paper);border:1px solid var(--ink);border-left:0;border-bottom:0;transform:translateY(-50%) rotate(45deg);
+}
+.flow-step:last-child::after{display:none}
+.flow-out{margin-top:-1px;border:1px solid var(--ink);border-top:0;padding:14px 22px;font-size:13px;color:var(--ink-2);display:flex;gap:12px;align-items:center;background:var(--green-tint)}
+.flow-out b{font-family:var(--font-num);color:var(--green);letter-spacing:.06em}
+
+/* ── 原型画板 ───────────────────────────── */
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(304px,1fr));gap:56px 40px;margin-top:24px}
+.screen{display:flex;flex-direction:column;gap:14px}
+.screen-cap{display:flex;align-items:baseline;gap:10px}
+.screen-cap .idx{font-family:var(--font-num);font-size:12px;color:var(--ink-3);letter-spacing:.14em}
+.screen-cap h4{font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:.05em}
+.screen-note{font-size:12.5px;color:var(--ink-3);line-height:1.65;min-height:2.6em}
+
+/* ── 手机外框 ───────────────────────────── */
+.phone{
+  width:304px;height:684px;border:1px solid var(--ink);background:var(--paper);
+  display:flex;flex-direction:column;overflow:hidden;position:relative;
+}
+.phone::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:64px;height:3px;background:var(--ink);
+}
+.statusbar{height:30px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 5px;font-family:var(--font-num);font-size:11px;color:var(--ink)}
+.statusbar .sig{display:flex;gap:2px;align-items:flex-end}
+.statusbar .sig i{width:3px;background:var(--ink);display:block}
+.statusbar .sig i:nth-child(1){height:4px}.statusbar .sig i:nth-child(2){height:6px}
+.statusbar .sig i:nth-child(3){height:8px}.statusbar .sig i:nth-child(4){height:10px}
+.navbar{height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.08em;position:relative}
+.navbar .back{position:absolute;left:14px;font-size:13px;color:var(--ink-2)}
+.navbar .act{position:absolute;right:14px;font-size:12px;color:var(--green)}
+.body{flex:1;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:12px;line-height:1.6}
+.body-foot{margin-top:auto;padding-top:10px}
+.body-foot .btn{width:100%}
+.tabbar{height:54px;flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--paper)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--ink-3);letter-spacing:.06em}
+.tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:square}
+.tab.on{color:var(--green)}
+.tab.on svg{stroke-width:1.7}
+
+/* ── 小程序内组件 ───────────────────────── */
+.fld{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-2)}
+.fld .k{color:var(--ink-2);white-space:nowrap}
+.fld .v{color:var(--ink);text-align:right}
+.fld .v.ph{color:var(--ink-3)}
+.fld .v.ro{color:var(--green);font-family:var(--font-num);letter-spacing:.04em}
+.fld .v .caret{color:var(--ink-3);margin-left:4px}
+.sec-label{font-size:11px;letter-spacing:.16em;color:var(--ink-3);padding-bottom:5px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between}
+.sec-label span{color:var(--green);letter-spacing:.06em}
+.btn{background:var(--green);color:#fff;text-align:center;padding:11px;font-size:13px;letter-spacing:.14em}
+.btn.ghost{background:var(--paper);color:var(--green);border:1px solid var(--green)}
+.btn.line{background:var(--paper);color:var(--ink-2);border:1px solid var(--line)}
+.btn.dim{background:var(--line-2);color:var(--ink-3)}
+.card{border:1px solid var(--line);padding:10px;display:flex;gap:10px;background:var(--paper)}
+.thumb{width:52px;height:52px;flex:none;border:1px solid var(--line);background:var(--green-tint);position:relative}
+.thumb::before,.thumb::after{content:"";position:absolute;background:var(--line)}
+.thumb::before{left:0;right:0;top:50%;height:1px}
+.thumb::after{top:0;bottom:0;left:50%;width:1px}
+.card-main{flex:1;min-width:0}
+.card-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card-t b{font-family:var(--font-num);font-weight:400;font-size:13px;letter-spacing:.05em}
+.card-t i{font-style:normal;font-family:var(--font-num);color:var(--green);font-size:12px}
+.card-s{color:var(--ink-2);font-size:11px;margin-top:2px}
+.card-x{color:var(--ink-3);font-size:11px;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);padding:3px 9px;font-size:11px;color:var(--ink-2)}
+.chip.on{border-color:var(--green);color:var(--green);background:var(--green-tint)}
+.search{border:1px solid var(--line);padding:7px 10px;font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:7px}
+.search::before{content:"";width:9px;height:9px;border:1px solid var(--ink-3);border-radius:50%;flex:none}
+.search::after{content:"";width:5px;height:1px;background:var(--ink-3);transform:rotate(45deg) translate(-1px,-1px);margin-left:-11px;margin-top:6px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi-box{border:1px solid var(--line);padding:9px 10px}
+.kpi-box .l{font-size:10.5px;color:var(--ink-3);letter-spacing:.08em}
+.kpi-box .n{font-family:var(--font-num);font-size:21px;line-height:1.25;letter-spacing:.02em}
+.kpi-box .u{font-size:10px;color:var(--ink-3);margin-left:3px}
+.kpi-box.wide{grid-column:1/-1;border-color:var(--green);background:var(--green-tint)}
+.kpi-box.wide .n{color:var(--green);font-size:26px}
+.bar-row{display:grid;grid-template-columns:38px 1fr 58px;gap:8px;align-items:center;font-size:11px}
+.bar-row .l{color:var(--ink-2)}
+.bar-track{height:7px;background:var(--line-2);position:relative}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
+.bar-row .v{font-family:var(--font-num);text-align:right;letter-spacing:.03em}
+.widths{display:flex;flex-wrap:wrap;gap:5px}
+.w-chip{border:1px solid var(--line);padding:4px 8px;font-family:var(--font-num);font-size:11px;min-width:42px;text-align:center}
+.w-chip.add{border-style:dashed;color:var(--green);border-color:var(--green)}
+.imgs{display:flex;gap:6px}
+.img-slot{width:44px;height:44px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:16px}
+.img-slot.fill{border-style:solid;background:var(--green-tint);position:relative}
+.img-slot.fill::before,.img-slot.fill::after{content:"";position:absolute;background:var(--line)}
+.img-slot.fill::before{left:0;right:0;top:50%;height:1px}
+.img-slot.fill::after{top:0;bottom:0;left:50%;width:1px}
+.fab{position:absolute;right:14px;bottom:68px;width:40px;height:40px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.hint{font-size:10.5px;color:var(--ink-3)}
+.hint.warn{color:var(--clay)}
+.mask{position:absolute;inset:30px 0 54px;background:rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.mask .big{font-family:var(--font-display);font-size:15px;letter-spacing:.06em}
+.mask .sm{font-size:11px;color:var(--ink-3);line-height:1.7}
+.hero-img{flex:1;border:1px solid var(--line);background:var(--green-tint);position:relative;min-height:180px}
+.hero-img::before,.hero-img::after{content:"";position:absolute;background:var(--line)}
+.hero-img::before{left:0;right:0;top:50%;height:1px}
+.hero-img::after{top:0;bottom:0;left:50%;width:1px}
+.dots{display:flex;justify-content:center;gap:5px}
+.dots i{width:5px;height:5px;border:1px solid var(--ink-3);display:block}
+.dots i.on{background:var(--green);border-color:var(--green)}
+.avatar{width:46px;height:46px;border:1px solid var(--ink);flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px}
+.listrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:12px}
+.listrow .k{color:var(--ink-2)}
+.listrow .v{color:var(--ink)}
+.listrow .v.off{color:var(--ink-3)}
+.listrow .v i{font-style:normal;font-family:var(--font-num);color:var(--green);margin-left:6px}
+.callout{border:1px solid var(--clay);background:var(--clay-tint);padding:8px 10px;font-size:11px;color:var(--clay);line-height:1.6}
+
+/* ── 待确认清单 ─────────────────────────── */
+.q{border-top:1px solid var(--ink);padding:26px 0 28px;display:grid;grid-template-columns:64px 1fr;gap:0 24px}
+.q:last-of-type{border-bottom:1px solid var(--ink)}
+.q-id{font-family:var(--font-num);font-size:13px;color:var(--clay);letter-spacing:.14em;padding-top:3px}
+.q-id small{display:block;font-size:10px;color:var(--ink-3);letter-spacing:.1em;margin-top:6px}
+.q h4{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:.04em;margin-bottom:12px}
+.q dl{display:grid;grid-template-columns:74px 1fr;gap:9px 16px;font-size:13.5px}
+.q dt{font-size:11px;letter-spacing:.14em;color:var(--ink-3);padding-top:3px}
+.q dd{color:var(--ink-2)}
+.q dd b{color:var(--ink);font-weight:400}
+.q dd .why{display:block;color:var(--ink-3);font-size:12.5px;margin-top:3px}
+.q dd .ask-q{display:block;margin-top:6px;padding-left:10px;border-left:2px solid var(--clay);color:var(--clay)}
+.q label{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--ink-3);cursor:pointer;user-select:none}
+.q input[type=checkbox]{appearance:none;width:15px;height:15px;border:1px solid var(--ink-3);cursor:pointer;position:relative;flex:none}
+.q input[type=checkbox]:checked{border-color:var(--green);background:var(--green)}
+.q input[type=checkbox]:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.q.done{opacity:.5}
+.q.done h4{text-decoration:line-through;text-decoration-color:var(--line)}
+.q-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-toolbar button{font-family:inherit;font-size:12px;letter-spacing:.1em;padding:8px 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.q-toolbar button:hover{background:var(--green);border-color:var(--green);color:#fff}
+.q-count{font-family:var(--font-num);font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+
+/* ── 附录 ───────────────────────────────── */
+.schema{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px;margin-top:8px}
+.tbl{border-top:1px solid var(--ink);padding:16px 0 20px}
+.tbl h5{font-family:var(--font-num);font-size:13px;font-weight:400;letter-spacing:.08em;margin-bottom:2px}
+.tbl .cn{font-size:12px;color:var(--ink-3);margin-bottom:10px}
+.tbl ul{list-style:none;font-size:12.5px;color:var(--ink-2);line-height:1.85}
+.tbl ul b{color:var(--green);font-weight:400;font-family:var(--font-num);font-size:11px;letter-spacing:.06em;margin-left:4px}
+.formula{border:1px solid var(--ink);padding:26px 28px;margin-top:16px;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.formula .eq{font-family:var(--font-num);font-size:19px;letter-spacing:.04em;white-space:nowrap}
+.formula .eq i{font-style:normal;color:var(--green)}
+.formula .ex{font-size:13px;color:var(--ink-2);border-left:1px solid var(--line);padding-left:28px;flex:1;min-width:240px}
+
+footer{margin-top:96px;border-top:1px solid var(--ink);padding:26px 0 60px;font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .flow{grid-template-columns:1fr 1fr}
+  .flow-step:nth-child(2){border-right:0}
+  .flow-step:nth-child(1),.flow-step:nth-child(2){border-bottom:1px solid var(--ink)}
+  .flow-step::after{display:none}
+  .sec-head{grid-template-columns:1fr;gap:8px}
+}
+@media print{
+  .toc,.q-toolbar{display:none}
+  section{padding:36px 0 0;break-inside:avoid}
+  .screens{grid-template-columns:repeat(3,1fr);gap:24px}
+  .phone{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="mark">
+      <div class="mark-glyph"></div>
+      <div>
+        <div class="mark-name">彪铭木业</div>
+        <div class="mark-sub">BIAOMING TIMBER</div>
+      </div>
+    </div>
+    <h1>微信小程序<br>功能与界面<em>确认稿</em></h1>
+    <div class="mast-meta">
+      <div><b>2026-12-08</b>文档日期</div>
+      <div><b>V0.1</b>初稿 · 待确认</div>
+      <div><b>12</b>个界面原型</div>
+      <div><b>12</b>项待确认</div>
+      <div><b>1</b>条最小业务闭环</div>
+    </div>
+  </header>
+</div>
+
+<nav class="toc">
+  <div class="wrap toc-in">
+    <a href="#flow"><i>01</i>业务链路</a>
+    <a href="#roles"><i>02</i>角色权限</a>
+    <a href="#scope"><i>03</i>开发范围</a>
+    <a href="#screens"><i>04</i>界面原型</a>
+    <a href="#open"><i>05</i>待确认清单</a>
+    <a href="#model"><i>06</i>数据模型</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ══ 01 业务链路 ══════════════════════════════ -->
+<section id="flow">
+  <div class="sec-head">
+    <div class="sec-no">01</div>
+    <div>
+      <div class="sec-title">业务链路</div>
+      <p class="sec-lead">整个系统围绕一条线：货到 → 登记码单 → 打包入库 → 销售出库 → 库存自动更新。当前阶段先把这条线跑通，验证「库存 = 入库 − 出库」在真实数据下对不对得上账。</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="n">STEP 01</div>
+      <h4>到货登记码单</h4>
+      <p>每一批到货建一张明细码单：货物编号、类别、等级、厚度、长度、逐条板宽度、底稿图与货品实拍图。</p>
+    </div>
+    <div class="flow-step">
+      <div class="n">STEP 02</div>
+      <h4>打包入库登记</h4>
+      <p>选中已有码单，录入本次入库的长度段与总宽度，后端按统一公式算出入库立方。</p>
+    </div>
+    <div class="flow-step">
+      <div class="n">STEP 03</div>
+      <h4>库存汇总统计</h4>
+      <p>看板实时聚合：期间入库、期间出库、当前存量，并按等级、厚度分组。</p>
+    </div>
+    <div class="flow-step">
+      <div class="n">STEP 04</div>
+      <h4>销售出库登记</h4>
+      <p>选中码单，录入出库长度段与总宽度，后端算出出库立方，库存随之更新。</p>
+    </div>
+  </div>
+  <div class="flow-out">
+    <b>核心公式</b>
+    <span>当前存量 = 全部入库立方合计 − 全部出库立方合计，按货物编号汇总。一个货物编号可以分多次入库、多次出库。</span>
+  </div>
+
+  <h3>立方数怎么算</h3>
+  <p>立方数是这套系统的钱，必须由后端统一计算，前端只展示、不允许手工输入。</p>
+  <div class="formula">
+    <div class="eq">V = ( Σ L<sub>i</sub> ) × W × T ÷ 10<sup>6</sup> × <i>k</i></div>
+    <div class="ex">
+      L<sub>i</sub> 各段长度(m) · W 总宽度(mm) · T 厚度(mm) · <b>k</b> 可配置系数（初定 1.0）<br>
+      例：长度 <b>0.8 + 0.8</b> m，总宽 <b>360</b> mm，厚 <b>25</b> mm → 1.6 × 360 × 25 ÷ 10⁶ = <b>0.0144</b> m³
+    </div>
+  </div>
+  <p class="note">保留 4 位小数，全程使用高精度定点运算，不使用浮点数，避免累积误差。</p>
+</section>
+
+<!-- ══ 02 角色权限 ══════════════════════════════ -->
+<section id="roles">
+  <div class="sec-head">
+    <div class="sec-no">02</div>
+    <div>
+      <div class="sec-title">角色与权限</div>
+      <p class="sec-lead">一期只启用「填报员」和「管理员」两个角色。系统按角色 + 数据范围 + 字段脱敏三层设计，后续要加「客户」角色时不需要改表。</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:34%">权限项</th><th>填报员</th><th>管理员</th><th>客户<span class="tag later" style="margin-left:8px">二期</span></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>新增码单 / 入库单 / 出库单</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td></tr>
+      <tr><td>查看单据</td><td>仅自己提交的</td><td class="y">全部</td><td class="n">—</td></tr>
+      <tr><td>编辑 / 删除单据</td><td>仅自己提交的</td><td class="y">全部</td><td class="n">—</td></tr>
+      <tr><td>单价 · 实收金额</td><td class="n">接口不返回</td><td class="y">✓</td><td class="n">接口不返回</td></tr>
+      <tr><td>仪表盘看板</td><td class="y">✓（不含金额）</td><td class="y">✓</td><td class="n">—</td></tr>
+      <tr><td>导出 Excel</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td></tr>
+      <tr><td>用户 / 邀请码 / 字典 / 操作日志</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td></tr>
+      <tr><td>浏览在售货品（图 / 规格 / 立方）</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+    </tbody>
+  </table>
+  <p class="note">价格字段的隐藏由<b>后端</b>完成——填报员的接口响应里根本不含这两个字段，而不是靠前端不渲染。否则抓包就能看到价格。</p>
+</section>
+
+<!-- ══ 03 开发范围 ══════════════════════════════ -->
+<section id="scope">
+  <div class="sec-head">
+    <div class="sec-no">03</div>
+    <div>
+      <div class="sec-title">开发范围</div>
+      <p class="sec-lead">当前阶段只做最小闭环：前后端打通、业务链路首尾相接。做完拿给需求方核对，确认无误后再排全量开发。数据库表结构一次建到位，后续加功能不改表、只加逻辑。</p>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:26%">模块</th><th style="width:38%">本期做</th><th>本期不做（待与需求方确认后安排）</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>登录与身份</td>
+        <td>微信授权登录；配置文件中指定管理员，其余登录者默认为填报员</td>
+        <td>白名单拦截、邀请码开通、账号停用</td>
+      </tr>
+      <tr>
+        <td>明细码单</td>
+        <td>新增（含条板宽度动态子表单、多图上传）、列表筛选、详情、编辑、删除</td>
+        <td>扫码录入、打印模板、码单锁定</td>
+      </tr>
+      <tr>
+        <td>入库登记</td>
+        <td>新增（选码单自动回填规格）、列表、编辑、删除</td>
+        <td>分批入库的批次追踪</td>
+      </tr>
+      <tr>
+        <td>出库登记</td>
+        <td>新增（选码单自动回填）、列表、编辑、删除；单价与金额仅管理员可见可填</td>
+        <td>库存充足性校验、自动扣减、锁单</td>
+      </tr>
+      <tr>
+        <td>库存看板</td>
+        <td>期间入库、期间出库、当前存量、存量按等级、存量按厚度；支持时间段筛选</td>
+        <td>金额汇总、客户视角库存</td>
+      </tr>
+      <tr>
+        <td>图片</td>
+        <td>底稿图 / 货品图 / 出库附件上传，本地磁盘存储，列表缩略图与详情大图预览</td>
+        <td>图片迁移至对象存储、历史图片批量导入</td>
+      </tr>
+      <tr>
+        <td>我的</td>
+        <td>个人信息、我的单据入口</td>
+        <td>用户管理、字典维护、操作日志查询、数据导出</td>
+      </tr>
+      <tr>
+        <td>数据</td>
+        <td>数据库表结构与预置字典</td>
+        <td>WPS 历史存量数据迁移</td>
+      </tr>
+      <tr>
+        <td>操作日志</td>
+        <td>后台自动记录（谁、何时、改了哪张单据）</td>
+        <td>日志查询界面</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ 04 界面原型 ══════════════════════════════ -->
+<section id="screens">
+  <div class="sec-head">
+    <div class="sec-no">04</div>
+    <div>
+      <div class="sec-title">界面原型</div>
+      <p class="sec-lead">共 12 个画面，均为示意稿。数据为虚构示例，数字口径以第 05 节待确认清单为准。视觉遵循彪铭木业规范：墨绿主色、白底黑字、无渐变、极简几何线条。</p>
+    </div>
+  </div>
+
+  <div class="screens">
+
+    <!-- 01 登录 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="body" style="justify-content:center;align-items:center;gap:0">
+          <div style="width:56px;height:56px;background:var(--green);position:relative;margin-bottom:22px">
+            <div style="position:absolute;inset:15px;border:1px solid #fff"></div>
+          </div>
+          <div style="font-family:var(--font-display);font-size:19px;letter-spacing:.3em;margin-bottom:6px">彪铭木业</div>
+          <div style="font-size:10px;color:var(--ink-3);letter-spacing:.24em;margin-bottom:52px">BIAOMING TIMBER</div>
+          <div class="btn" style="width:100%">微信授权登录</div>
+          <div class="hint" style="margin-top:14px;text-align:center">仅限已登记账号使用</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">01</span><h4>登录</h4></div>
+      <div class="screen-note">微信一键授权，不设账号密码。正式版在此处增加白名单校验，非白名单微信账号无法进入（见 T07）。</div>
+    </div>
+
+    <!-- 02 看板 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar">库存看板</div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">近 7 天</span><span class="chip on">本月</span><span class="chip">本季</span><span class="chip">自定义</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-box"><div class="l">期间入库</div><div class="n">12.3456<span class="u">m³</span></div></div>
+            <div class="kpi-box"><div class="l">期间出库</div><div class="n">8.2000<span class="u">m³</span></div></div>
+            <div class="kpi-box wide"><div class="l">当前存量</div><div class="n">45.6789<span class="u">m³</span></div></div>
+          </div>
+          <div class="sec-label">存量按等级</div>
+          <div class="bar-row"><span class="l">FAS</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span class="v">28.3210</span></div>
+          <div class="bar-row"><span class="l">1COM</span><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div><span class="v">11.8840</span></div>
+          <div class="bar-row"><span class="l">SUP</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="v">5.4739</span></div>
+          <div class="sec-label">存量按厚度</div>
+          <div class="bar-row"><span class="l">25</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><span class="v">21.9340</span></div>
+          <div class="bar-row"><span class="l">32</span><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><span class="v">15.0420</span></div>
+          <div class="bar-row"><span class="l">38</span><div class="bar-track"><div class="bar-fill" style="width:19%"></div></div><span class="v">8.7029</span></div>
+        </div>
+        <div class="tabbar">
+          <div class="tab on"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V11M12 20V5M17 20v-6"/></svg>看板</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>码单</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></svg>入库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5M4 20h16"/></svg>出库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>我的</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">02</span><h4>库存看板</h4></div>
+      <div class="screen-note">填报员视角：不含任何金额。当前存量按<b>全部累计</b>计算，不受时间段影响（见 T02）。</div>
+    </div>
+
+    <!-- 03 码单列表 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar">明细码单</div>
+        <div class="body">
+          <div class="search">搜索货物编号</div>
+          <div class="chips">
+            <span class="chip on">全部</span><span class="chip">黑胡桃</span><span class="chip">FAS</span><span class="chip">25</span><span class="chip">更多</span>
+          </div>
+          <div class="card">
+            <div class="thumb"></div>
+            <div class="card-main">
+              <div class="card-t"><b>W000123</b><i>0.0216 m³</i></div>
+              <div class="card-s">黑胡桃 · FAS · 25mm</div>
+              <div class="card-x">长 2.4m · 长度段 自定义 · 12-08</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="thumb"></div>
+            <div class="card-main">
+              <div class="card-t"><b>W000124</b><i>0.0360 m³</i></div>
+              <div class="card-s">黑胡桃 · 1COM · 32mm</div>
+              <div class="card-x">长 1.25m · 长度段 1.2–1.3 · 12-08</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="thumb"></div>
+            <div class="card-main">
+              <div class="card-t"><b>W000125</b><i>0.0150 m³</i></div>
+              <div class="card-s">黑胡桃 · SUP · 25mm</div>
+              <div class="card-x">长 1.45m · 长度段 1.4–1.5 · 12-07</div>
+            </div>
+          </div>
+        </div>
+        <div class="fab">+</div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V11M12 20V5M17 20v-6"/></svg>看板</div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>码单</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></svg>入库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5M4 20h16"/></svg>出库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>我的</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">03</span><h4>码单列表</h4></div>
+      <div class="screen-note">卡片左侧为货品缩略图。支持按货物编号、类别、等级、厚度、长度段、日期筛选。填报员只看到自己提交的码单。</div>
+    </div>
+
+    <!-- 04 新增码单 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar"><span class="back">‹ 返回</span>新增码单</div>
+        <div class="body">
+          <div>
+            <div class="fld"><span class="k">产品类别</span><span class="v">黑胡桃<span class="caret">▾</span></span></div>
+            <div class="fld"><span class="k">等级</span><span class="v">FAS<span class="caret">▾</span></span></div>
+            <div class="fld"><span class="k">货物编号</span><span class="v">W000126</span></div>
+            <div class="fld"><span class="k">长度 m</span><span class="v">2.4</span></div>
+            <div class="fld"><span class="k">厚度 mm</span><span class="v">25<span class="caret">▾</span></span></div>
+          </div>
+          <div class="sec-label">条板宽度<span>合计 360 mm</span></div>
+          <div class="widths">
+            <span class="w-chip">120</span><span class="w-chip">150</span><span class="w-chip">90</span>
+            <span class="w-chip add">+ 添加条板</span>
+          </div>
+          <div class="fld"><span class="k">立方数 m³</span><span class="v ro">0.0216</span></div>
+          <div class="hint">由后端统一计算，不可手工输入</div>
+          <div class="sec-label">底稿图</div>
+          <div class="imgs"><div class="img-slot fill"></div><div class="img-slot fill"></div><div class="img-slot">+</div></div>
+          <div class="sec-label">货品实拍图</div>
+          <div class="imgs"><div class="img-slot fill"></div><div class="img-slot">+</div></div>
+          <div class="body-foot"><div class="btn">提交</div></div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">04</span><h4>新增码单</h4></div>
+      <div class="screen-note">「+ 添加条板」可增删任意条，总宽度实时求和。货物编号提交时由后端校验唯一，重复直接拦截。图片数量上限见 T08。</div>
+    </div>
+
+    <!-- 05 码单详情 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar"><span class="back">‹ 返回</span>码单详情<span class="act">编辑</span></div>
+        <div class="body">
+          <div class="hero-img" style="min-height:140px"></div>
+          <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+          <div>
+            <div class="fld"><span class="k">货物编号</span><span class="v">W000126</span></div>
+            <div class="fld"><span class="k">类别 / 等级</span><span class="v">黑胡桃 · FAS</span></div>
+            <div class="fld"><span class="k">厚度 / 长度</span><span class="v">25mm · 2.4m</span></div>
+            <div class="fld"><span class="k">长度段</span><span class="v">自定义</span></div>
+            <div class="fld"><span class="k">总宽度</span><span class="v">360 mm</span></div>
+            <div class="fld"><span class="k">立方数</span><span class="v ro">0.0216 m³</span></div>
+          </div>
+          <div class="sec-label">条板宽度<span>共 3 条</span></div>
+          <div class="widths"><span class="w-chip">120</span><span class="w-chip">150</span><span class="w-chip">90</span></div>
+          <div class="hint">底稿图 2 张 · 货品图 4 张 · 填报人 张明 · 2026-12-08 09:41</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">05</span><h4>码单详情</h4></div>
+      <div class="screen-note">顶部大图可左右滑动预览。底部显示填报人与时间，便于追溯。已出库的码单是否允许修改，见 T09。</div>
+    </div>
+
+    <!-- 06 入库列表 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar">入库登记</div>
+        <div class="body">
+          <div class="search">搜索货物编号</div>
+          <div class="chips"><span class="chip on">全部</span><span class="chip">太仓仓库</span><span class="chip">本月</span></div>
+          <div class="card">
+            <div class="card-main">
+              <div class="card-t"><b>W000126</b><i>0.0144 m³</i></div>
+              <div class="card-s">2026-12-08 · 太仓仓库 · 打包地 太仓</div>
+              <div class="card-x">长度 0.8, 0.8 · 总宽 360</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-main">
+              <div class="card-t"><b>W000124</b><i>0.0180 m³</i></div>
+              <div class="card-s">2026-12-07 · 太仓仓库 · 打包地 太仓</div>
+              <div class="card-x">长度 1.25 · 总宽 450</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-main">
+              <div class="card-t"><b>W000123</b><i>0.0216 m³</i></div>
+              <div class="card-s">2026-12-06 · 太仓仓库 · 打包地 太仓</div>
+              <div class="card-x">长度 2.4 · 总宽 360</div>
+            </div>
+          </div>
+        </div>
+        <div class="fab">+</div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V11M12 20V5M17 20v-6"/></svg>看板</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>码单</div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></svg>入库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5M4 20h16"/></svg>出库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>我的</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">06</span><h4>入库列表</h4></div>
+      <div class="screen-note">同一货物编号可出现多条入库记录（分批入库）。列表按入库日期倒序。</div>
+    </div>
+
+    <!-- 07 新增入库 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar"><span class="back">‹ 返回</span>新增入库</div>
+        <div class="body">
+          <div>
+            <div class="fld"><span class="k">入库日期</span><span class="v">2026-12-08</span></div>
+            <div class="fld"><span class="k">仓库</span><span class="v">太仓仓库<span class="caret">▾</span></span></div>
+            <div class="fld"><span class="k">货物编号</span><span class="v">W000126<span class="caret">▾</span></span></div>
+          </div>
+          <div class="sec-label">码单信息<span>自动带出</span></div>
+          <div>
+            <div class="fld"><span class="k">类别 / 等级</span><span class="v ph">黑胡桃 · FAS</span></div>
+            <div class="fld"><span class="k">厚度</span><span class="v ph">25 mm</span></div>
+          </div>
+          <div class="fld"><span class="k">长度 m</span><span class="v">0.8, 0.8</span></div>
+          <div class="hint">多段长度用英文逗号分隔</div>
+          <div class="fld"><span class="k">总宽度 mm</span><span class="v">360</span></div>
+          <div class="fld"><span class="k">入库立方 m³</span><span class="v ro">0.0144</span></div>
+          <div class="fld"><span class="k">打包入库地</span><span class="v">太仓<span class="caret">▾</span></span></div>
+          <div class="fld"><span class="k">备注</span><span class="v ph">选填</span></div>
+          <div class="body-foot"><div class="btn">提交</div></div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">07</span><h4>新增入库</h4></div>
+      <div class="screen-note">选定货物编号后自动回填类别、等级、厚度与总宽度。总宽度是否允许修改，见 T04。</div>
+    </div>
+
+    <!-- 08 出库列表 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar">出库登记</div>
+        <div class="body">
+          <div class="search">搜索货物编号</div>
+          <div class="chips"><span class="chip on">全部</span><span class="chip">太仓仓库</span><span class="chip">本月</span></div>
+          <div class="card">
+            <div class="card-main">
+              <div class="card-t"><b>W000126</b><i>0.0108 m³</i></div>
+              <div class="card-s">2026-12-08 · 太仓仓库</div>
+              <div class="card-x">长度 0.8, 0.8 · 总宽 270</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-main">
+              <div class="card-t"><b>W000124</b><i>0.0090 m³</i></div>
+              <div class="card-s">2026-12-07 · 太仓仓库</div>
+              <div class="card-x">长度 1.25 · 总宽 225</div>
+            </div>
+          </div>
+          <div class="callout">此处单价与实收金额仅管理员可见；填报员的接口响应中不含这两个字段。</div>
+        </div>
+        <div class="fab">+</div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V11M12 20V5M17 20v-6"/></svg>看板</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>码单</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></svg>入库</div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5M4 20h16"/></svg>出库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>我的</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">08</span><h4>出库列表</h4></div>
+      <div class="screen-note">填报员视角。管理员在同一位置会多出单价与实收金额两列。</div>
+    </div>
+
+    <!-- 09 新增出库 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar"><span class="back">‹ 返回</span>新增出库</div>
+        <div class="body">
+          <div>
+            <div class="fld"><span class="k">出库日期</span><span class="v">2026-12-08</span></div>
+            <div class="fld"><span class="k">仓库</span><span class="v">太仓仓库<span class="caret">▾</span></span></div>
+            <div class="fld"><span class="k">货物编号</span><span class="v">W000126<span class="caret">▾</span></span></div>
+          </div>
+          <div class="sec-label">码单信息<span>自动带出</span></div>
+          <div class="fld"><span class="k">类别 / 等级 / 厚度</span><span class="v ph">黑胡桃 · FAS · 25</span></div>
+          <div class="fld"><span class="k">该货当前存量</span><span class="v ro">0.0144 m³</span></div>
+          <div class="fld"><span class="k">长度 m</span><span class="v">0.8, 0.8</span></div>
+          <div class="fld"><span class="k">总宽度 mm</span><span class="v">270</span></div>
+          <div class="fld"><span class="k">出库立方 m³</span><span class="v ro">0.0108</span></div>
+          <div class="sec-label">价格<span>仅管理员</span></div>
+          <div class="fld"><span class="k">单价 / 实收金额</span><span class="v ph">— / —</span></div>
+          <div class="hint warn">填报员登录时，这两项整块不显示</div>
+          <div class="body-foot"><div class="btn">提交</div></div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">09</span><h4>新增出库</h4></div>
+      <div class="screen-note">出库数量录入方式见 T03。显示「该货当前存量」只是提示，一期<b>不做</b>库存充足性校验，允许出库量超过存量（见 T10）。</div>
+    </div>
+
+    <!-- 10 我的（填报员） -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar">我的</div>
+        <div class="body">
+          <div style="display:flex;gap:12px;align-items:center;padding:6px 0 14px;border-bottom:1px solid var(--ink)">
+            <div class="avatar">张</div>
+            <div>
+              <div style="font-size:14px;letter-spacing:.06em">张明</div>
+              <div style="font-size:11px;color:var(--ink-3);margin-top:2px">填报员</div>
+            </div>
+          </div>
+          <div class="sec-label">我的单据</div>
+          <div class="listrow"><span class="k">明细码单</span><span class="v">12 条<i>›</i></span></div>
+          <div class="listrow"><span class="k">入库登记</span><span class="v">8 条<i>›</i></span></div>
+          <div class="listrow"><span class="k">出库登记</span><span class="v">5 条<i>›</i></span></div>
+          <div class="sec-label">账号</div>
+          <div class="listrow"><span class="k">个人信息</span><span class="v"><i>›</i></span></div>
+          <div class="listrow"><span class="k">退出登录</span><span class="v"><i>›</i></span></div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V11M12 20V5M17 20v-6"/></svg>看板</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>码单</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></svg>入库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5M4 20h16"/></svg>出库</div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>我的</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">10</span><h4>我的 · 填报员</h4></div>
+      <div class="screen-note">填报员只看得到自己提交的单据，进入后可编辑、删除。</div>
+    </div>
+
+    <!-- 11 我的（管理员） -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar">我的</div>
+        <div class="body">
+          <div style="display:flex;gap:12px;align-items:center;padding:6px 0 14px;border-bottom:1px solid var(--ink)">
+            <div class="avatar">李</div>
+            <div>
+              <div style="font-size:14px;letter-spacing:.06em">李建国</div>
+              <div style="font-size:11px;color:var(--green);margin-top:2px">管理员</div>
+            </div>
+          </div>
+          <div class="sec-label">我的单据</div>
+          <div class="listrow"><span class="k">明细码单</span><span class="v">全部 156 条<i>›</i></span></div>
+          <div class="listrow"><span class="k">入库登记</span><span class="v">全部 93 条<i>›</i></span></div>
+          <div class="listrow"><span class="k">出库登记</span><span class="v">全部 61 条<i>›</i></span></div>
+          <div class="sec-label">管理<span>本期不提供</span></div>
+          <div class="listrow"><span class="k">用户管理</span><span class="v off">待全量开发</span></div>
+          <div class="listrow"><span class="k">字典管理</span><span class="v off">待全量开发</span></div>
+          <div class="listrow"><span class="k">操作日志</span><span class="v off">待全量开发</span></div>
+          <div class="listrow"><span class="k">数据导出</span><span class="v off">待全量开发</span></div>
+          <div class="hint">本期由数据库预置字典，管理员功能在全量开发阶段补齐。</div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V11M12 20V5M17 20v-6"/></svg>看板</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>码单</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></svg>入库</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5M4 20h16"/></svg>出库</div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>我的</div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">11</span><h4>我的 · 管理员</h4></div>
+      <div class="screen-note">管理员可查看所有人的单据。下方管理入口本期置灰，全量开发时补齐（用户、字典、日志、导出）。</div>
+    </div>
+
+    <!-- 12 图片预览 -->
+    <div class="screen">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="navbar"><span class="back">关闭</span>货品实拍图<span class="act">1 / 4</span></div>
+        <div class="body" style="padding:0;gap:0">
+          <div class="hero-img" style="border:0;flex:1"></div>
+          <div style="padding:12px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+            <span class="hint">W000126 · 黑胡桃 FAS 25mm</span>
+            <span class="dots"><i class="on"></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="screen-cap"><span class="idx">12</span><h4>图片预览</h4></div>
+      <div class="screen-note">点击列表或详情中的图片进入，左右滑动切换，双指缩放。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ 05 待确认清单 ══════════════════════════════ -->
+<section id="open">
+  <div class="sec-head">
+    <div class="sec-no">05</div>
+    <div>
+      <div class="sec-title">待确认清单</div>
+      <p class="sec-lead">以下 12 项在需求文档中没有明确说明，或存在前后矛盾。每一项都已给出<b>初定方案</b>和<b>定它的依据</b>——先按初定方案开发，风险可控；请逐条核对，确认的勾选，需要改的直接标注。</p>
+    </div>
+  </div>
+
+  <div class="q-toolbar">
+    <button id="btn-copy">复制未确认项</button>
+    <button id="btn-reset">清空勾选</button>
+    <span class="q-count" id="q-count">已确认 0 / 12</span>
+  </div>
+
+  <div class="q" data-tid="T01">
+    <div class="q-id">T01<small>核心</small></div>
+    <div>
+      <h4>立方数公式与精度</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>V = (Σ各段长度) × 总宽度 × 厚度 ÷ 10⁶ × 系数</b>，系数默认 1.0，结果保留 4 位小数。系数做成可配置参数，公式结构写死在代码里。
+          <span class="why">依据：木材行业通用算法；需求文档要求「后端公式计算」但未给出公式本身。做成「系数可配」而非「任意表达式可配」，是因为后者会带来安全和测试风险，而实际口径差异通常只是一个损耗系数。</span>
+          <span class="ask-q">需要确认：现有 WPS 表用的是不是这个算法？有没有损耗系数、按尺码取整、或按张计价的情况？</span>
+        </dd>
+        <dt>备选</dt><dd>若公式结构不同（例如宽度按条分别参与计算），改动集中在后端一个计算方法内，不影响其他模块。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T02">
+    <div class="q-id">T02<small>核心</small></div>
+    <div>
+      <h4>库存口径：全量累计还是时间段内</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>当前存量 = 全部入库 − 全部出库</b>，不受看板时间段影响；时间段只影响「期间入库」「期间出库」两项。
+          <span class="why">依据：需求文档写「当前库存存量立方汇总（入库合计 − 出库合计）」但没说清范围。若按时间段内相减，数字与实际账面必然对不上，会在核对时引发争议。</span>
+          <span class="ask-q">需要确认：需求方理解的「存量」是仓库里此刻实际有多少，还是这段时间净增减了多少？</span>
+        </dd>
+        <dt>备选</dt><dd>若需要「时间段净增减」，在看板加一行即可，改动仅在统计接口一个方法内。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T03">
+    <div class="q-id">T03<small>核心</small></div>
+    <div>
+      <h4>出库数量怎么录入</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd>与入库对称：<b>录入长度（多段）+ 总宽度，后端按同一公式算出出库立方</b>。
+          <span class="why">依据：需求文档的出库表没有立方字段，但看板要算出库立方——这是文档本身的缺口。选对称方案是为了口径统一、出库量可回溯校验。</span>
+          <span class="ask-q">需要确认：这样录入会不会太繁琐？是否更希望「直接填出库立方数」或「默认整单出库、偶尔部分出库」？</span>
+        </dd>
+        <dt>备选</dt><dd>整单出库为主：选定码单后自动带出该货剩余存量作为出库量，允许手改。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T04">
+    <div class="q-id">T04</div>
+    <div>
+      <h4>入库单的「总宽度」是自动带出还是手工录入</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>选定码单后自动带出该码单的总宽度，允许修改</b>。
+          <span class="why">依据：需求文档里码单的总宽度是「条板宽度求和」（自动），入库单的总宽度却写「总宽度录入」（手工），两处口径不一致。默认带出能减少录入量；允许修改是为了支持「这批货只入库一部分条板」的情况。</span>
+          <span class="ask-q">需要确认：分批入库时，是否会出现「入库宽度小于码单总宽度」的情况？</span>
+        </dd>
+        <dt>备选</dt><dd>完全锁定为码单总宽度，不允许修改（口径最严格，但分批入库无法表达）。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T05">
+    <div class="q-id">T05</div>
+    <div>
+      <h4>长度段怎么确定</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>按码单长度自动落入区间</b>（1.2–1.3、1.4–1.5 等），无匹配时记为「自定义」；区间上下限存在字典里可调整。
+          <span class="why">依据：需求文档把长度段列为字典项，但没说谁来填。让系统自动判定可减少填报员工作量，也避免同一批货被填成不同标签导致统计口径混乱。</span>
+          <span class="ask-q">需要确认：区间边界怎么算（1.30 属于 1.2–1.3 还是 1.4–1.5）？是否需要更多区间段？</span>
+        </dd>
+        <dt>备选</dt><dd>改为填报员手工选择长度段。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T06">
+    <div class="q-id">T06</div>
+    <div>
+      <h4>看板是否包含金额汇总</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>本期看板只统计立方，不含任何金额</b>。
+          <span class="why">依据：需求文档的权限表提到管理员看板是「完整看板」、填报员是「屏蔽价格汇总」，说明完整看板里有金额。但本期先验证库存口径，金额汇总留到全量开发一起做，避免在价格字段还没定稿时返工。</span>
+          <span class="ask-q">需要确认：本期演示是否需要看到出库金额合计？</span>
+        </dd>
+        <dt>备选</dt><dd>本期就加上「期间出库金额合计」，仅管理员可见。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T07">
+    <div class="q-id">T07<small>安全</small></div>
+    <div>
+      <h4>本期登录是否做白名单拦截</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>本期不做白名单</b>：配置文件中指定若干管理员微信号，其余任何微信用户登录后自动成为填报员。正式上线前必须补上邀请码 + 白名单。
+          <span class="why">依据：需求文档要求「白名单以外微信账号禁止进入」，但管理员没有对方 openid 就无法预先添加，必须先有邀请码机制；而邀请码的生成与作废需要管理界面，属于全量范围。本期先跑通业务，不在演示阶段引入安全负担。</span>
+          <span class="ask-q">需要确认：演示阶段接受「任何微信用户都能登录」吗？如果演示环境需要对外分享，这一点必须提前改。</span>
+        </dd>
+        <dt>备选</dt><dd>本期就加上邀请码开通：管理员在数据库里手工插入邀请码，登录时校验。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T08">
+    <div class="q-id">T08</div>
+    <div>
+      <h4>图片数量与大小限制</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>每类图片最多 9 张，单张不超过 5 MB</b>，上传时前端自动压缩，保留原图不裁剪。
+          <span class="why">依据：需求文档只写「多图上传」，没给上限。9 张是行业常见默认值，5 MB 能覆盖手机原图常见尺寸；图片存服务器本地磁盘，不设上限会撑爆磁盘。</span>
+          <span class="ask-q">需要确认：底稿图和货品图是否需要更多张数？是否需要保留原图不压缩？</span>
+        </dd>
+        <dt>备选</dt><dd>放宽到 20 张 / 10 MB，并规划图片定期归档。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T09">
+    <div class="q-id">T09</div>
+    <div>
+      <h4>已发生出入库的码单，能否修改核心规格</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>本期允许修改</b>，不锁单；但在编辑页给出提示「该码单已有入库/出库记录，修改将影响库存统计」。
+          <span class="why">依据：需求文档把「码单锁单」明确放在二期，一期不做出库校验和自动扣减。若现在就锁死，填错了反而改不了，演示阶段会很难受。</span>
+          <span class="ask-q">需要确认：是否接受本期不锁单？改动已有出入库记录的码单后，库存数字会变，是否需要留痕提醒？</span>
+        </dd>
+        <dt>备选</dt><dd>本期即锁单：已有出入库记录的码单禁止修改类别、等级、厚度、长度。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T10">
+    <div class="q-id">T10</div>
+    <div>
+      <h4>出库量超过存量怎么办</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>不拦截，如实记录并标红提示</b>；看板出现负库存时同样标红，不隐藏。
+          <span class="why">依据：一期明确不做库存校验与自动扣减。若强行拦截，等于提前做了二期功能，且会掩盖「账实不符」这个真正需要被看见的问题。数据异常要看得见，而不是被系统挡掉。</span>
+          <span class="ask-q">需要确认：负库存是允许出现并告警，还是希望直接禁止提交？</span>
+        </dd>
+        <dt>备选</dt><dd>软拦截：提交时弹窗提示「出库量超过当前存量」，由填报员确认后仍可提交。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T11">
+    <div class="q-id">T11</div>
+    <div>
+      <h4>货物编号规则</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>「W」+ 数字，编号由填报员手工输入</b>，后端只校验唯一性，不校验格式。
+          <span class="why">依据：需求文档只写「货物编号（唯一，W+数字，唯一索引）」，没说明是系统自动生成还是人工录入。人工录入是为了兼容 WPS 存量数据里已有的编号体系，避免迁移时编号对不上。</span>
+          <span class="ask-q">需要确认：现有编号是怎么编的（位数、是否连续、是否含仓库或年份信息）？是否需要系统自动生成编号？</span>
+        </dd>
+        <dt>备选</dt><dd>系统按「W + 年份 + 流水号」自动生成，填报员不可编辑。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+
+  <div class="q" data-tid="T12">
+    <div class="q-id">T12</div>
+    <div>
+      <h4>主色色值</h4>
+      <dl>
+        <dt>初定</dt>
+        <dd><b>墨绿 #1F4D3A</b>，配白底、近黑文字（#111111）、细灰线（#D8DDD9），全站不使用渐变与阴影。
+          <span class="why">依据：需求文档只写「墨绿色主色、白底黑字、无渐变，匹配 LOGO 风格」，未给具体色值。此处按深墨绿取值，实际开发前需从 LOGO 取色校准。</span>
+          <span class="ask-q">需要确认：请提供 LOGO 源文件或主色色值，以便精确校准。</span>
+        </dd>
+        <dt>备选</dt><dd>按 LOGO 实际取色调整，色值集中在样式变量里，改一处即可全站生效。</dd>
+      </dl>
+      <label><input type="checkbox"> 已确认</label>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 06 数据模型 ══════════════════════════════ -->
+<section id="model">
+  <div class="sec-head">
+    <div class="sec-no">06</div>
+    <div>
+      <div class="sec-title">数据模型</div>
+      <p class="sec-lead">共 9 张表。本期只用到其中一部分，但表结构一次建到位——包括客户角色、在售标记、操作日志这些本期不开放的功能所需的字段。全量开发时只加逻辑、不改表结构。</p>
+    </div>
+  </div>
+
+  <div class="schema">
+    <div class="tbl">
+      <h5>sheet_code</h5><div class="cn">明细码单 · 底层主数据</div>
+      <ul>
+        code_no 货物编号（唯一）<b>本期</b><br>
+        product_type / grade / thickness_mm<br>
+        length_m / length_segment / total_width<br>
+        cubic_m 立方数（后端算）<b>本期</b><br>
+        draft_img / goods_img 图片数组<br>
+        is_on_sale 在售标记<b>二期</b><br>
+        creator_uid / create_time / is_deleted
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>sheet_code_width</h5><div class="cn">条板宽度子表</div>
+      <ul>
+        code_id 关联码单<br>
+        width 单条宽度<br>
+        sort 序号
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>stock_in</h5><div class="cn">入库台账</div>
+      <ul>
+        in_date / warehouse / pack_place<br>
+        code_no 关联货物编号（索引）<br>
+        length_m_list 多段长度<br>
+        total_width / in_cubic_m（后端算）<br>
+        remark / creator_uid / is_deleted
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>stock_out</h5><div class="cn">出库台账</div>
+      <ul>
+        out_date / warehouse / code_no<br>
+        length_m_list / total_width<b>新增</b><br>
+        out_cubic_m 出库立方<b>新增</b><br>
+        price / total_amount（敏感字段）<br>
+        out_img 附件 / remark / is_deleted
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>sys_user</h5><div class="cn">系统用户</div>
+      <ul>
+        openid / nickname / avatar<br>
+        role 角色（填报员/管理员/客户）<br>
+        data_scope 数据范围<br>
+        status 启用状态<br>
+        login_name / password（后台登录）<b>二期</b>
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>base_dict</h5><div class="cn">基础字典</div>
+      <ul>
+        dict_type 类型<br>
+        dict_name / dict_value / sort<br>
+        min_val / max_val（长度段区间）<br>
+        is_enabled 停用而非删除
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>sys_oper_log</h5><div class="cn">操作日志</div>
+      <ul>
+        doc_type / doc_id 单据标识<br>
+        operator 操作人<br>
+        action 新增/编辑/删除<br>
+        before_json / after_json 变更内容<br>
+        create_time
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>sys_invite</h5><div class="cn">邀请码 · 本期不用</div>
+      <ul>
+        code 邀请码<br>
+        role 授予角色<br>
+        expire_time 有效期<br>
+        used_count / max_use 可用次数<br>
+        status
+      </ul>
+    </div>
+    <div class="tbl">
+      <h5>sys_config</h5><div class="cn">系统参数</div>
+      <ul>
+        cubic_coefficient 立方系数<br>
+        cubic_scale 小数位数<br>
+        img_max_count / img_max_size<br>
+        admin_openids 管理员名单
+      </ul>
+    </div>
+  </div>
+
+  <h3>字典预置</h3>
+  <table>
+    <thead><tr><th style="width:22%">字典类型</th><th>预置值</th></tr></thead>
+    <tbody>
+      <tr><td>产品类别</td><td>黑胡桃</td></tr>
+      <tr><td>等级</td><td>FAS、1COM、SUP</td></tr>
+      <tr><td>厚度</td><td>25、32、38</td></tr>
+      <tr><td>仓库</td><td>太仓仓库</td></tr>
+      <tr><td>打包入库地</td><td>太仓</td></tr>
+      <tr><td>长度段</td><td>1.2–1.3、1.4–1.5、自定义</td></tr>
+    </tbody>
+  </table>
+  <p class="note">字典项采用「停用」而非「删除」，且单据内冗余存储名称快照——字典改名或停用不会影响历史单据的显示。</p>
+</section>
+
+<footer>
+  <span>彪铭木业 · 微信小程序功能与界面确认稿 · V0.1 · 2026-12-08</span>
+  <span>本文档为确认用途，界面为示意稿，非最终视觉稿</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = 'biaoming-confirm-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.q input[type=checkbox]'));
+  var countEl = document.getElementById('q-count');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ saved = {}; }
+
+  function refresh(){
+    var done = 0;
+    boxes.forEach(function(b){
+      var q = b.closest('.q');
+      var id = q.getAttribute('data-tid');
+      if (b.checked) { done++; q.classList.add('done'); } else { q.classList.remove('done'); }
+      saved[id] = b.checked;
+    });
+    countEl.textContent = '已确认 ' + done + ' / ' + boxes.length;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+  }
+
+  boxes.forEach(function(b){
+    var id = b.closest('.q').getAttribute('data-tid');
+    if (saved[id]) b.checked = true;
+    b.addEventListener('change', refresh);
+  });
+  refresh();
+
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    refresh();
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function(){
+    var lines = ['彪铭木业小程序 · 未确认事项'];
+    boxes.forEach(function(b){
+      if (b.checked) return;
+      var q = b.closest('.q');
+      var id = q.getAttribute('data-tid');
+      var title = q.querySelector('h4').textContent;
+      var ask = q.querySelector('.ask-q');
+      lines.push('');
+      lines.push(id + ' ' + title);
+      lines.push('  初定：' + q.querySelector('dd').childNodes[0].textContent.trim());
+      if (ask) lines.push('  ' + ask.textContent.trim());
+    });
+    if (lines.length === 1) lines.push('（全部已确认）');
+    var text = lines.join('\n');
+    var btn = this;
+    var ok = function(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制未确认项'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch(e){ alert(text); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
